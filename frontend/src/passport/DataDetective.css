@@ -1,0 +1,194 @@
+.data-detective {
+  margin-block: 1.25rem 2rem;
+  color: var(--text);
+  line-height: 1.55;
+}
+
+.data-detective__panel {
+  margin-top: 0.9rem;
+  border: 1px solid var(--line);
+  border-radius: 0.65rem;
+  background: var(--surface);
+  overflow-wrap: anywhere;
+}
+
+.data-detective__panel > section {
+  padding: clamp(1rem, 3vw, 1.5rem);
+}
+
+.data-detective__panel > section + section {
+  border-block-start: 1px solid var(--line);
+}
+
+.data-detective__panel h2 {
+  margin: 0 0 0.5rem;
+  color: var(--text);
+  font-size: clamp(1.35rem, 2.6vw, 1.9rem);
+  line-height: 1.2;
+}
+
+.data-detective__panel p {
+  margin-block: 0.4rem;
+  color: var(--muted);
+}
+
+.data-detective__panel :is(ul, ol) {
+  margin-block: 0.75rem 1rem;
+  padding-inline-start: 1.4rem;
+}
+
+.data-detective__panel li + li {
+  margin-block-start: 0.35rem;
+}
+
+.data-detective code {
+  padding: 0.1rem 0.35rem;
+  border-radius: 0.25rem;
+  background: var(--surface-2);
+  color: var(--muted);
+  font-size: 0.85em;
+}
+
+.data-detective__duplicate {
+  color: var(--danger);
+}
+
+.data-detective__button {
+  min-height: 44px;
+  padding: 0.6rem 0.95rem;
+  border: 1px solid var(--accent);
+  border-radius: 0.35rem;
+  background: var(--accent);
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.data-detective__button--secondary {
+  border-color: var(--line);
+  background: var(--surface-2);
+  color: var(--text);
+}
+
+.data-detective__button--secondary:hover:enabled {
+  border-color: var(--accent);
+}
+
+/* Comparaison de la simulation */
+.data-detective__comparison {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+  margin-block: 1rem 1.25rem;
+}
+
+.data-detective__comparison > div {
+  min-width: 0;
+  padding: 0.9rem 1rem;
+  border: 1px solid var(--line);
+  border-radius: 0.5rem;
+  background: var(--surface-2);
+}
+
+.data-detective__comparison > div + div {
+  border-inline-start: 3px solid var(--accent);
+}
+
+.data-detective__comparison dt {
+  color: var(--muted);
+  font-size: 0.9rem;
+  font-weight: 650;
+}
+
+.data-detective__comparison dd {
+  margin: 0.3rem 0 0;
+  font-size: 2rem;
+  font-weight: 750;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.1;
+}
+
+.data-detective__comparison > div + div dd {
+  color: var(--accent);
+}
+
+.data-detective__comparison p {
+  font-size: 0.88rem;
+  font-weight: 400;
+  line-height: 1.5;
+}
+
+/* Décision du visiteur */
+.data-detective__form fieldset {
+  display: grid;
+  gap: 0.35rem;
+  min-width: 0;
+  margin: 0 0 1rem;
+  padding: 0.6rem 0.9rem 0.8rem;
+  border: 1px solid var(--line);
+  border-radius: 0.5rem;
+}
+
+.data-detective__form legend {
+  padding-inline: 0.3rem;
+  font-weight: 700;
+}
+
+.data-detective__form fieldset > label {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  min-height: 36px;
+  cursor: pointer;
+}
+
+.data-detective__form fieldset input[type="radio"] {
+  flex: 0 0 auto;
+  width: 1rem;
+  height: 1rem;
+  margin: 0;
+  padding: 0;
+  accent-color: var(--accent);
+}
+
+.data-detective__form textarea {
+  display: block;
+  width: 100%;
+  margin-block: 0.4rem 0.8rem;
+  padding: 0.65rem;
+  border: 1px solid var(--field-line);
+  border-radius: 0.35rem;
+  background: var(--bg);
+  color: var(--text);
+  resize: vertical;
+}
+
+.data-detective__form [role="status"]:empty {
+  margin: 0;
+}
+
+/* Journal des décisions */
+.data-detective__panel .data-detective__journal {
+  display: grid;
+  gap: 0.65rem;
+  margin-block-end: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.data-detective__journal > li {
+  padding: 0.7rem 0.9rem;
+  border-inline-start: 2px solid var(--accent);
+  border-radius: 0.35rem;
+  background: var(--surface-2);
+}
+
+.data-detective__journal time {
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+@media (max-width: 550px) {
+  .data-detective__comparison {
+    grid-template-columns: 1fr;
+  }
+}
